@@ -19,14 +19,14 @@ from ultralytics import YOLO
 PACKAGE_ROOT = Path(__file__).resolve().parent
 WORKTREE_ROOT = PACKAGE_ROOT.parent
 TASKS: dict[str, dict[str, str]] = {
-    "detect": {"label": "Detection", "weight": "yolo26n.pt"},
-    "segment": {"label": "Instance Segmentation", "weight": "yolo26n-seg.pt"},
-    "semantic": {"label": "Semantic Segmentation", "weight": "yolo26n-sem.pt"},
-    "depth": {"label": "Depth Estimation", "weight": "yolo26n-depth.pt"},
-    "classify": {"label": "Classification", "weight": "yolo26n-cls.pt"},
-    "pose": {"label": "Pose", "weight": "yolo26n-pose.pt"},
-    "obb": {"label": "Oriented Bounding Boxes", "weight": "yolo26n-obb.pt"},
-    "track": {"label": "Object Tracking", "weight": "yolo26n.pt"},
+    "detect": {"label": "Detection", "weight": "yolo26m.pt"},
+    "segment": {"label": "Instance Segmentation", "weight": "yolo26m-seg.pt"},
+    "semantic": {"label": "Semantic Segmentation", "weight": "yolo26m-sem.pt"},
+    "depth": {"label": "Depth Estimation", "weight": "yolo26m-depth.pt"},
+    "classify": {"label": "Classification", "weight": "yolo26m-cls.pt"},
+    "pose": {"label": "Pose", "weight": "yolo26m-pose.pt"},
+    "obb": {"label": "Oriented Bounding Boxes", "weight": "yolo26m-obb.pt"},
+    "track": {"label": "Object Tracking", "weight": "yolo26m.pt"},
 }
 
 
@@ -79,7 +79,7 @@ class VisionEngine:
     @property
     def coreml_available(self) -> bool:
         """Return whether the exported CoreML detector is present."""
-        return (self.weights_dir / "yolo26n.mlpackage").exists()
+        return (self.weights_dir / "yolo26m.mlpackage").exists()
 
     def installed_tasks(self) -> dict[str, bool]:
         """Return model availability by task."""
@@ -89,7 +89,7 @@ class VisionEngine:
         if task not in TASKS:
             raise ValueError(f"Unsupported task: {task}")
         if acceleration == "coreml" and task == "detect" and self.coreml_available:
-            return self.weights_dir / "yolo26n.mlpackage", "coreml"
+            return self.weights_dir / "yolo26m.mlpackage", "coreml"
 
         path = self.weights_dir / TASKS[task]["weight"]
         if not path.exists():

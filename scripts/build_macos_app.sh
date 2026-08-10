@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Build a Finder-launchable, ad-hoc-signed macOS bundle with every local YOLO26 nano weight.
+# Build a Finder-launchable, ad-hoc-signed macOS bundle with every local YOLO26 medium weight.
 
 set -euo pipefail
 
@@ -11,13 +11,13 @@ dist_dir="${VISION_DECK_DIST_DIR:-${project_root}/dist}"
 build_dir="$(mktemp -d "${TMPDIR:-/tmp}/vision-deck-build.XXXXXX")"
 app_path="$dist_dir/Vision Deck.app"
 required_weights=(
-  yolo26n.pt
-  yolo26n-cls.pt
-  yolo26n-seg.pt
-  yolo26n-sem.pt
-  yolo26n-depth.pt
-  yolo26n-pose.pt
-  yolo26n-obb.pt
+  yolo26m.pt
+  yolo26m-cls.pt
+  yolo26m-seg.pt
+  yolo26m-sem.pt
+  yolo26m-depth.pt
+  yolo26m-pose.pt
+  yolo26m-obb.pt
 )
 
 if [[ ! -d "$weights_dir" ]]; then
@@ -59,9 +59,9 @@ mkdir -p "$dist_dir"
 app_plist="$app_path/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c 'Add :NSCameraUsageDescription string Vision Deck needs camera access for local YOLO26 analysis.' "$app_plist" 2>/dev/null \
   || /usr/libexec/PlistBuddy -c 'Set :NSCameraUsageDescription Vision Deck needs camera access for local YOLO26 analysis.' "$app_plist"
-/usr/libexec/PlistBuddy -c 'Set :CFBundleShortVersionString 0.1.0' "$app_plist"
-/usr/libexec/PlistBuddy -c 'Add :CFBundleVersion string 1' "$app_plist" 2>/dev/null \
-  || /usr/libexec/PlistBuddy -c 'Set :CFBundleVersion 1' "$app_plist"
+/usr/libexec/PlistBuddy -c 'Set :CFBundleShortVersionString 0.2.0' "$app_plist"
+/usr/libexec/PlistBuddy -c 'Add :CFBundleVersion string 2' "$app_plist" 2>/dev/null \
+  || /usr/libexec/PlistBuddy -c 'Set :CFBundleVersion 2' "$app_plist"
 /usr/bin/codesign --force --deep --sign - "$app_path"
 
 print "Built $app_path"

@@ -17,18 +17,18 @@ OpenCV capture device.
 
 | UI mode | YOLO26 weight stored locally | Input support |
 | --- | --- | --- |
-| Detection | `yolo26n.pt` | Camera, image, CCTV |
-| Tracking (ByteTrack) | `yolo26n.pt` | Camera, CCTV |
-| Instance segmentation | `yolo26n-seg.pt` | Camera, image, CCTV |
-| Semantic segmentation | `yolo26n-sem.pt` | Camera, image, CCTV |
-| Depth estimation | `yolo26n-depth.pt` | Camera, image, CCTV |
-| Classification | `yolo26n-cls.pt` | Camera, image, CCTV |
-| Pose | `yolo26n-pose.pt` | Camera, image, CCTV |
-| Oriented bounding boxes (OBB) | `yolo26n-obb.pt` | Camera, image, CCTV |
+| Detection | `yolo26m.pt` | Camera, image, CCTV |
+| Tracking (ByteTrack) | `yolo26m.pt` | Camera, CCTV |
+| Instance segmentation | `yolo26m-seg.pt` | Camera, image, CCTV |
+| Semantic segmentation | `yolo26m-sem.pt` | Camera, image, CCTV |
+| Depth estimation | `yolo26m-depth.pt` | Camera, image, CCTV |
+| Classification | `yolo26m-cls.pt` | Camera, image, CCTV |
+| Pose | `yolo26m-pose.pt` | Camera, image, CCTV |
+| Oriented bounding boxes (OBB) | `yolo26m-obb.pt` | Camera, image, CCTV |
 
-This first release deliberately packages the **nano** checkpoint for every supported task. It keeps the Finder app
-practical to copy and start offline while covering every workflow. You can replace a matching file in `weights/` with
-a larger official checkpoint if accuracy matters more than latency.
+Vision Deck packages the **medium** checkpoint for every supported task. It is a quality-first default: all seven
+workflows improve over nano, while tracking continues to share the medium detection checkpoint. For faster live
+analysis, lower the input size before choosing a smaller model family.
 
 ## Install and run from source
 
@@ -74,8 +74,8 @@ Weights are intentionally excluded from Git. This avoids accidental multi-gigaby
 safe to clone. Verify an offline directory contains exactly these files before deployment:
 
 ```text
-yolo26n.pt          yolo26n-cls.pt      yolo26n-seg.pt      yolo26n-sem.pt
-yolo26n-depth.pt    yolo26n-pose.pt     yolo26n-obb.pt
+yolo26m.pt          yolo26m-cls.pt      yolo26m-seg.pt      yolo26m-sem.pt
+yolo26m-depth.pt    yolo26m-pose.pt     yolo26m-obb.pt
 ```
 
 ## Build the Finder app
@@ -122,14 +122,14 @@ MPS is an Apple GPU backend for PyTorch. It helps, but it is not a guarantee of 
 time, thermal state, camera resolution, selected input size, and drawing the result all matter. For responsive live
 analysis:
 
-- Start with **Fast · 416 px** and the nano checkpoints supplied here.
+- Start with **Fast · 416 px** and the medium checkpoints supplied here.
 - Let the first frame finish before judging latency; it initializes the model and MPS kernels.
 - Use the built-in camera rather than a browser webcam relay.
 - Keep the Mac plugged in and avoid Low Power Mode for long sessions.
 - Compare the displayed **effective FPS**, not a camera's advertised FPS.
 
 Vision Deck will clearly report `CPU FALLBACK` if MPS is unavailable, rather than pretending to accelerate. A future
-CoreML detection export can be placed beside the weights as `yolo26n.mlpackage`; the UI will offer it only when that
+CoreML detection export can be placed beside the weights as `yolo26m.mlpackage`; the UI will offer it only when that
 export is present.
 
 ## Architecture
@@ -149,7 +149,8 @@ the [Qt Camera Example](https://doc.qt.io/qtforpython-6/examples/example_multime
 
 The source version is in `pyproject.toml`. Releases use semantic versioning:
 
-- `v0.1.0` — first native, offline Apple Silicon release.
+- `v0.2.0` — medium YOLO26 checkpoints are the quality-first default for every task.
+- `v0.1.0` — first native, offline Apple Silicon release with nano checkpoints.
 - Patch releases fix the app without changing the workflow.
 - Minor releases add compatible workflows or model integrations.
 - Major releases may change the local model layout or supported runtime requirements.

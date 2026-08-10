@@ -1,5 +1,5 @@
 # Vision Deck is distributed under the AGPL-3.0 license.
-"""Fetch exactly the seven local YOLO26 nano weights used by Vision Deck."""
+"""Fetch exactly the seven local YOLO26 medium weights used by Vision Deck."""
 
 from __future__ import annotations
 
