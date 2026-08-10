@@ -1,0 +1,25 @@
+[project]
+name = "vision-deck-yolo26"
+version = "0.1.0"
+description = "Native, offline YOLO26 operator for Apple Silicon"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Wei-Jie, Lin" }]
+dependencies = [
+    "lap>=0.5.12",
+    "opencv-python>=4.10",
+    "pyobjc-framework-AVFoundation>=12.0; sys_platform == 'darwin'",
+    "PySide6>=6.8",
+    "ultralytics>=8.4.0",
+]
+
+[project.scripts]
+vision-deck = "vision_deck.desktop.app:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["vision_deck*"]

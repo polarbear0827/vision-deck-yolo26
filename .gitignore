@@ -1,0 +1,13 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local model data and generated macOS app bundles are intentionally not versioned.
+weights/
+*.pt
+*.mlpackage/
+dist/
+build/
+deployment/
+nuitka_dist/
